@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS Workforce Hub</title>
+</head>
+<body style="margin:0;font-family:system-ui,Arial,sans-serif;background:#F3F7F4;color:#1F5130;text-align:center;padding-top:90px">
+<p id="s" style="font-size:18px;font-weight:700">Opening the Workforce Hub…</p>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbzfDNzGBy8uM8uTXoAvC_7qJvWf91MN6ANo_ZOqw9z7OCJDGr6xX0WrqJgS4AqTkIVf/exec';
+  fetch(API + '?view=raw', { credentials: 'omit' })
+    .then(function (r) { return r.text(); })
+    .then(function (h) {
+      if (h.indexOf('<html') < 0) throw new Error('bad');
+      h = h.replace('<head>', '<head><script>window.WH_API = ' + JSON.stringify(API) + ';<\/script>');
+      document.open();
+      document.write(h);
+      document.close();
+    })
+    .catch(function () {
+      document.getElementById('s').innerHTML = 'We could not open the hub. <button onclick="location.reload()">Try again</button>';
+    });
+})();
+</script>
+</body>
+</html>
