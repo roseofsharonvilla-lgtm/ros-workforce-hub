@@ -10,7 +10,7 @@
 <script>
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbzfDNzGBy8uM8uTXoAvC_7qJvWf91MN6ANo_ZOqw9z7OCJDGr6xX0WrqJgS4AqTkIVf/exec';
-  fetch(API + '?view=raw', { credentials: 'omit' })
+  fetch(API + '?view=raw&t=' + Date.now(), { credentials: 'omit', cache: 'no-store' })
     .then(function (r) { return r.text(); })
     .then(function (h) {
       if (h.indexOf('<html') < 0) throw new Error('bad');
